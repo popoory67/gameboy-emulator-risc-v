@@ -1,0 +1,12 @@
+# Build outputs (all builds go out-of-tree here, never inside third_party/SameBoy)
+/build/
+
+# Test ROMs are downloaded by scripts/fetch-test-roms.sh, never committed
+/roms/
+
+# Personal agent instructions
+CLAUDE.local.md
+
+# Editor swap/backup files
+*.swp
+*~
