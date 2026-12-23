@@ -64,6 +64,21 @@ build/native-debug/bin/tester/sameboy_tester --dmg --length 70 roms/cpu_instrs.g
 The tester runs headless and writes a screenshot to `roms/cpu_instrs.bmp`.
 It should show `Passed all tests`.
 
+## Build and test (RISC-V)
+
+Run the x86-64 build first: the RISC-V build reuses its boot ROMs, and its screenshot is the reference.
+
+```bash
+scripts/build-rv64.sh           # or: scripts/build-rv64.sh release
+cp roms/cpu_instrs.bmp roms/cpu_instrs.native.bmp
+qemu-riscv64 -cpu rva23u64 -L /usr/riscv64-linux-gnu \
+    build/rv64-debug/bin/tester/sameboy_tester --dmg --length 70 roms/cpu_instrs.gb
+sha256sum roms/cpu_instrs.native.bmp roms/cpu_instrs.bmp
+```
+
+The tester overwrites `roms/cpu_instrs.bmp`, so copy the x86-64 screenshot first.
+The run takes about 45 seconds under QEMU. Both hashes should match.
+
 ## Note: RVA23 CPU required
 
 Ubuntu 26.04 builds its RISC-V libraries for the RVA23 profile, so programs built here need an
